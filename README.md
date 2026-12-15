@@ -1,9 +1,14 @@
 # Yume Nikki: Portable
 
-Port of the original Yume Nikki data (RPG Maker 2003) to the PlayStation Portable.
-Runs on a heavily modified version of **EasyRPG Player**
+Port of the original Yume Nikki data (RPG Maker 2003) to the PlayStation Portable. 
+
+**Not affiliated with KIKIYAMA, Playism, or EasyRPG.** Based on a heavily altered version of <a href="https://easyrpg.org/" rel="noopener">EasyRPG's Player</a>. 
 
 <img src="./assets/Picture/UMD3.png" width="400">
+
+## Donations
+
+<b>No donations</b> will ever be accepted for this port, and it is distributed free of charge.
 
 ## Installing
 
