@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yume Nikki: Portable Installer</title>
+<script>
+	// Opened as a file: browsers refuse the installer's modules, workers and
+	// downloads, so say how to open it instead (see .serve-notice).
+	if (location.protocol === "file:") document.documentElement.classList.add("from-file");
+</script>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<main class="screen">
+	<!-- Visible when the stylesheet did not load or the page was opened as a
+	     file; site.css hides it otherwise. -->
+	<div class="window serve-notice" role="alert">
+		<p><b>This page has to be opened from a web address, not as a file.</b></p>
+		<p>Use the installer's website. To try a local copy, run
+			<code>python3 -m http.server 8000 --directory web</code> in the port's repository and open
+			<code>http://localhost:8000/</code>.</p>
+	</div>
+	<header class="window help">
+		<h1>Yume Nikki: Portable ~ Installer</h1>
+		<p id="help" aria-live="polite">Makes a copy of Yume Nikki for your PSP from your own copy of the game.</p>
+	</header>
+
+	<div class="layout">
+		<nav class="window commands" aria-label="Menu">
+			<ul role="list">
+				<li><button type="button" class="command" data-pane="about"
+					data-help="About this port, and licensing">About</button></li>
+				<li><button type="button" class="command" data-pane="install"
+					data-help="Build a copy from Steam">Install</button></li>
+				<li><button type="button" class="command" data-pane="update"
+					data-help="Update your PSP's copy to latest">Update</button></li>
+				<li><button type="button" class="command" data-pane="help"
+					data-help="Questions, troubleshooting and about">Help</button></li>
+			</ul>
+		</nav>
+
+		<section class="window pane" id="pane-about" aria-labelledby="h-about" hidden>
+			<h2 id="h-about">About</h2>
+			<p>Yume Nikki: Portable is an unofficial port of Yume Nikki (produced by <a href="https://www3.nns.ne.jp/~tk-mto/" rel="noopener">KIKIYAMA</a>) to the PSP.
+				This port is based on <a href="https://easyrpg.org/" rel="noopener">EasyRPG's Player</a>. It is not
+				affiliated with KIKIYAMA, Playism, or EasyRPG.</p>
+			
+			<h3>Donations</h3>
+			<p><b>No donations</b> will ever be accepted for this port, and it is distributed free of charge.</p>
+
+			<h3>ZIP contents</h3>
+			<ul>
+				<li>The executable (EBOOT.PBP) and modified version of EasyRPG's Player (licensed GPL-3.0)</li>
+				<li>The game's assets bundled from your Steam copy, with music converted to MP3 and sound effects to
+					PSP ADPCM.</li>
+				<li>The port's own assets (control guide, the title and loading screens redrawn for PSP)</li>
+			</ul>
+
+			<h3>Used by this page</h3>
+			<ul class="licenses">
+				<li>FluidSynth 2.4.6 (LGPL-2.1) via js-synthesizer 1.13.0 (BSD-3-Clause), for the MIDI conversion</li>
+				<li>FluidR3_GM soundfont by Frank Wen (MIT), the presets the music uses</li>
+				<li>LAME (LGPL-2.0) via wasm-media-encoders 0.7.0 (MIT), for MP3</li>
+				<li>DotGothic16 font by Fontworks (SIL Open Font License 1.1)</li>
+			</ul>
+			<p>Their licence files are in the <a href="vendor/">vendor/</a> folder.</p>
+		</section>
+
+		<section class="window pane" id="pane-install" aria-labelledby="h-install">
+			<h2 id="h-install">Install</h2>
+
+			<h3>1. Before you start</h3>
+			<ul>
+				<li>Your PSP needs custom firmware, such as
+					<a href="https://github.com/PSP-Arkfive/ARK-5" rel="noopener">ARK-5</a>.</li>
+				<li>Get Yume Nikki from <a href="https://store.steampowered.com/app/650700/Yume_Nikki/" rel="noopener">Steam</a>
+					(free) and let it download.</li>
+				<li>Use this site with a PC to build your EBOOT. Phones/tablets are unsupported.</li>
+			</ul>
+
+			<h3>2. Choose your Yume Nikki folder</h3>
+			<p>In Steam, right-click Yume Nikki and choose <b>Manage → Browse local files</b>.
+				Drag the <b>yumenikki</b> folder from there onto the box below, or choose the folder where it's installed.</p>
+			<details>
+				<summary>Where Steam installs by default</summary>
+				<dl class="paths">
+					<dt>Windows</dt><dd><code>C:\Program Files (x86)\Steam\steamapps\common\Yume Nikki\yumenikki</code></dd>
+					<dt>macOS</dt><dd><code>~/Library/Application Support/Steam/steamapps/common/Yume Nikki/yumenikki</code>
+						<br><small>Library is hidden: press Cmd+Shift+G in the folder picker and paste the path.</small></dd>
+					<dt>Linux</dt><dd><code>~/.local/share/Steam/steamapps/common/Yume Nikki/yumenikki</code>
+						<br><small>Press Ctrl+H in the folder picker to show hidden folders.</small></dd>
+				</dl>
+			</details>
+			<div class="drop" data-drop="install">
+				<label class="button">Choose folder...
+					<input type="file" webkitdirectory multiple hidden data-folder="install"></label>
+				<span>or drop the folder here</span>
+			</div>
+			<p class="status" data-status="install-folder" role="status"></p>
+
+			<div data-step="install-build" hidden>
+				<h3>3. Build a PSP copy</h3>
+				<p>This packages the game's assets, and converts BGM and SFX for the PSP.</p>
+				<button type="button" class="button" data-action="install-build">Make PSP copy</button>
+				<div class="progress" data-progress="install" hidden>
+					<div class="gauge"><div class="fill"></div></div>
+					<p class="status" data-label></p>
+				</div>
+			</div>
+
+			<div data-step="install-done" hidden>
+				<h3>4. Copy it to your PSP</h3>
+				<p><a class="button" data-download="install" download="YUME_NIKKI.zip">Save YUME_NIKKI.zip</a></p>
+				<ol>
+					<li>Connect the PSP's memory stick to your PC.</li>
+					<li>Extract the ZIP.</li>
+					<li>Copy <b>YUME_NIKKI</b> into <b>PSP/GAME</b> on the memory stick.</li>
+					<li>On your PSP, open Game → Memory Stick and start Yume Nikki: Portable.</li>
+				</ol>
+				<p class="note">Saves from your PC version (SaveXX.lsd) are not included. To continue playing,
+					copy them into the YUME_NIKKI folder on your PSP too.</p>
+			</div>
+		</section>
+
+		<section class="window pane" id="pane-update" aria-labelledby="h-update" hidden>
+			<h2 id="h-update">Update</h2>
+
+			<h3>Warning!</h3>
+			<p>Your saves and options should remain untouched. However...<br> 
+				in the unlikely event something goes wrong, please <u>make a backup before proceeding!</u><br>
+				You have been forewarned.
+			</p>
+
+			<h3>1. Which version is on your PSP?</h3>
+			<p>The version is shown at the bottom of the game's Options screen. Choose the
+				<b>port_version.json</b> file from <b>PSP/GAME/YUME_NIKKI</b> on the memory stick:</p>
+			<p><label class="button">Choose port_version.json...
+				<input type="file" accept=".json,application/json" hidden data-file="update-version"></label>
+				<button type="button" class="button quiet" data-action="update-unknown">It has no port_version.json</button></p>
+			<p class="status" data-status="update-version" role="status"></p>
+
+			<div data-step="update-folder" hidden>
+				<h3>2. Choose your Yume Nikki folder</h3>
+				<p>This update changes how the game's files are converted, so it needs your Yume Nikki
+					folder again, as for an install.</p>
+				<div class="drop" data-drop="update">
+					<label class="button">Choose folder...
+						<input type="file" webkitdirectory multiple hidden data-folder="update"></label>
+					<span>or drop the folder here</span>
+				</div>
+				<p class="status" data-status="update-folder" role="status"></p>
+			</div>
+
+			<div data-step="update-build" hidden>
+				<h3 data-heading="update-build">2. Make the update</h3>
+				<button type="button" class="button" data-action="update-build">Make update</button>
+				<div class="progress" data-progress="update" hidden>
+					<div class="gauge"><div class="fill"></div></div>
+					<p class="status" data-label></p>
+				</div>
+			</div>
+
+			<div data-step="update-done" hidden>
+				<h3>Copy it to your PSP</h3>
+				<p><a class="button" data-download="update" download="YUME_NIKKI-update.zip">Save YUME_NIKKI-update.zip</a></p>
+				<ol>
+					<li>Extract the ZIP. It has one folder, <b>YUME_NIKKI</b>.</li>
+					<li>Copy <b>YUME_NIKKI</b> into <b>PSP/GAME</b> on the memory stick, and choose to
+						replace the files that are already there.</li>
+				</ol>
+			</div>
+		</section>
+
+		<section class="window pane" id="pane-help" aria-labelledby="h-help" hidden>
+			<h2 id="h-help">Help</h2>
+			<dl class="faq">
+				<dt>Does this upload my game anywhere?</dt>
+				<dd>No. Everything happens locally in this browser tab. Nothing is sent to a server.</dd>
+				<dt>Why do I need my own copy of the game?</dt>
+				<dd>Only the PSP program and additions are distributed. The game's assets
+					come from your local download, so you need Yume Nikki from Steam.</dd>
+				<dt>Do you support modded versions of the game?</dt>
+				<dd>The PSP port only supports vanilla Yume Nikki. <b>The only version supported is 0.10a.</b>
+					If you modded or patched the game, revert first by verifying local files in Steam, or re-downloading.</dd>
+				<dt>The folder picker asks to "upload" files</dt>
+				<dd>This is standard browser's standard wording for reading a folder. Nothing leaves your
+					computer.</dd>
+				<dt>The game says it is missing a file, or music is silent</dt>
+				<dd>Backup your SaveXX.lsd files first, then make the another copy 
+					and replace the entire YUME_NIKKI folder on the memory stick.</dd>
+				<dt>How do I backup a save?</dt>
+				<dd>Saved are located next to the EBOOT.PBP in the game folder,
+					in the format SaveXX.lsd.</dd>
+			</dl>
+		</section>
+	</div>
+
+	<footer class="window status-bar">
+		<span id="version">Loading...</span>
+		<span class="dedication">Dedicated to KIKIYAMA</span>
+	</footer>
+</main>
+</body>
+</html>

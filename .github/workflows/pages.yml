@@ -1,0 +1,51 @@
+# Publishes the web installer: web/ (without its tests) plus package/, which
+# comes from the latest release's package.zip (scripts/make-package.py), so the
+# EBOOT and soundfont stay out of git.
+name: Pages
+
+on:
+  release:
+    types: [published]
+  push:
+    branches: [master]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site
+          cp -r web/. _site/
+          rm -rf _site/test _site/package
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern package.zip --dir "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP/package.zip" -d _site/package
+          test -f _site/package/manifest.json
+          python3 -c "import json; m = json.load(open('_site/package/manifest.json')); print('port', m['port_version'])"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

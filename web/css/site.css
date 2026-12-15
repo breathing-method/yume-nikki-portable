@@ -1,0 +1,191 @@
+/* A hand-made take on an RPG Maker 2000 menu: dark windows with a thin
+   light frame, a pulsing selection box and a pixel font. No game files. */
+
+@font-face {
+	font-family: "DotGothic16";
+	src: url("../vendor/dotgothic16/dotgothic16-latin-400-normal.woff2") format("woff2");
+	font-display: swap;
+}
+
+:root {
+	--bg: #000;
+	--ink: #f2eefa;
+	--dim: #a89cbf;
+	--frame: #dcd4ec;
+	--frame-dark: #3b2f55;
+	--fill-top: #1d1530;
+	--fill-bottom: #0b0814;
+	--accent: #a487d6;
+	--warn: #ffb4a8;
+	--ok: #b8f0c4;
+	--unit: 4px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font: 16px/1.6 "DotGothic16", ui-monospace, monospace;
+	-webkit-font-smoothing: none;
+	font-smooth: never;
+}
+
+.screen {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: calc(var(--unit) * 4);
+	display: grid;
+	gap: calc(var(--unit) * 2);
+}
+
+/* The window frame: a light outer line, a dark inner line, square-ish
+   corners, a vertical gradient fill. */
+.window {
+	position: relative;
+	border: 2px solid var(--frame);
+	border-radius: 6px;
+	box-shadow: inset 0 0 0 2px var(--frame-dark), 0 0 0 2px #000;
+	background: linear-gradient(var(--fill-top), var(--fill-bottom));
+	padding: calc(var(--unit) * 3) calc(var(--unit) * 5);
+}
+
+.help h1 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: normal;
+	color: var(--dim);
+	letter-spacing: 0.05em;
+}
+.help p { margin: 0; min-height: 1.6em; }
+
+.layout {
+	display: grid;
+	grid-template-columns: 11em 1fr;
+	gap: calc(var(--unit) * 2);
+	align-items: start;
+}
+@media (max-width: 640px) {
+	.layout { grid-template-columns: 1fr; }
+}
+
+.commands ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--unit); }
+
+.command {
+	display: block;
+	width: 100%;
+	text-align: left;
+	font: inherit;
+	color: var(--ink);
+	background: transparent;
+	border: 2px solid transparent;
+	border-radius: 3px;
+	padding: 2px 10px;
+	cursor: pointer;
+}
+
+/* The selection box pulses, as in the game's menus. */
+@keyframes pulse {
+	0%, 100% { border-color: var(--frame); background-color: rgba(164, 135, 214, 0.30); }
+	50% { border-color: rgba(220, 212, 236, 0.45); background-color: rgba(164, 135, 214, 0.12); }
+}
+.command[aria-current="true"],
+.command:hover {
+	animation: pulse 1.2s steps(6) infinite;
+}
+.command:focus-visible, .button:focus-visible, a:focus-visible, summary:focus-visible {
+	outline: 2px dashed var(--accent);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.command[aria-current="true"], .command:hover {
+		animation: none;
+		border-color: var(--frame);
+		background-color: rgba(164, 135, 214, 0.25);
+	}
+}
+
+.pane h2 { margin: 0 0 var(--unit); font-size: 16px; font-weight: normal; color: var(--dim); }
+.pane h3 { margin: calc(var(--unit) * 5) 0 var(--unit); font-size: 16px; font-weight: normal; color: var(--accent); }
+.pane p, .pane ul, .pane ol, .pane dl { margin: var(--unit) 0 calc(var(--unit) * 2); }
+.pane ul, .pane ol { padding-left: 1.4em; }
+b { font-weight: normal; color: #fff6c8; }
+
+a { color: #d9c8ff; }
+
+code {
+	font: inherit;
+	color: var(--ok);
+	word-break: break-all;
+}
+small, .note { color: var(--dim); }
+
+.paths dt { color: var(--accent); }
+.paths dd { margin: 0 0 var(--unit) 1em; }
+details summary { cursor: pointer; color: var(--dim); }
+
+.faq dt { color: var(--accent); margin-top: calc(var(--unit) * 3); }
+.faq dd { margin: 0; }
+
+.button {
+	display: inline-block;
+	font: inherit;
+	color: var(--ink);
+	text-decoration: none;
+	background: linear-gradient(#3a2d58, #211936);
+	border: 2px solid var(--frame);
+	border-radius: 4px;
+	box-shadow: inset 0 0 0 2px var(--frame-dark);
+	padding: 4px 14px;
+	cursor: pointer;
+	margin-right: var(--unit);
+}
+.button:hover { background: linear-gradient(#4a3a70, #2a2044); }
+.button[disabled], .button[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+.button.quiet { background: transparent; border-color: var(--frame-dark); box-shadow: none; }
+
+.drop {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--unit) * 3);
+	padding: calc(var(--unit) * 4);
+	border: 2px dashed var(--frame-dark);
+	border-radius: 6px;
+}
+.drop.over { border-color: var(--accent); background: rgba(164, 135, 214, 0.12); }
+
+.status { min-height: 1.6em; color: var(--dim); }
+.status.ok { color: var(--ok); }
+.status.error { color: var(--warn); }
+
+/* An HP-style gauge. */
+.gauge {
+	height: 16px;
+	border: 2px solid var(--frame);
+	box-shadow: inset 0 0 0 2px #000;
+	background: #120d1e;
+	margin-top: calc(var(--unit) * 3);
+}
+.gauge .fill {
+	height: 100%;
+	width: 0;
+	background: repeating-linear-gradient(90deg, #c4a8f2 0 4px, #9a7cc8 4px 8px);
+	transition: width 0.2s steps(4);
+}
+
+/* Shown only when the page is opened as a file (index.html adds .from-file);
+   without this stylesheet it stays visible. */
+.serve-notice { display: none; border-color: var(--warn); }
+.from-file .serve-notice { display: block; }
+
+.status-bar {
+	color: var(--dim);
+	padding-top: var(--unit);
+	padding-bottom: var(--unit);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--unit) calc(var(--unit) * 4);
+}
+.status-bar .dedication { margin-left: auto; text-align: right; }

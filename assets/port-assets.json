@@ -1,0 +1,64 @@
+{
+ "description": "Port files added to the game folder. Applied by scripts/apply-port-assets.py (staging) and web/js/port-assets.js (installer); keep the two in step.",
+ "copy": [
+  "Title/1-howtoplay.png",
+  "Title/2-dreamworld.png",
+  "Title/3-dreamdiary.png"
+ ],
+ "rebuild_2x": [
+  {
+   "out": "Title/title.png",
+   "src": "Title/00000005.xyz",
+   "box": [
+    102,
+    55,
+    218,
+    104
+   ],
+   "at": [
+    124,
+    24
+   ],
+   "size": [
+    480,
+    272
+   ],
+   "transparent_rgb": [
+    0,
+    0,
+    0
+   ],
+   "note": "The title logo and YUME NIKKI text at 2x for the 480x272 title screen."
+  },
+  {
+   "out": "Title/loadingsplash.png",
+   "src": "Title/00000005.xyz",
+   "box": [
+    105,
+    228,
+    221,
+    234
+   ],
+   "at": [
+    124,
+    130
+   ],
+   "size": [
+    480,
+    272
+   ],
+   "transparent_rgb": [
+    0,
+    0,
+    0
+   ],
+   "note": "The PRODUCED BY KIKIYAMA line at 2x for the boot splash."
+  }
+ ],
+ "patch_xyz": [
+  {
+   "file": "Picture/0000080.xyz",
+   "patch": "Picture/0000080.patch.json"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+# Build trees and generated output
+build/
+dist/
+
+# Cloned/upstream sources and local binaries
+external/
+tools/bin/
+
+# Local logs and debug captures
+*.log
+*.ppm
+
+hardware/
+
+# Art sources (PSD)
+art/
+scripts/0000080-mod.png
+
+# lcf2xml exports of game data (database, maps, map tree)
+*.edb
+*.emu
+*.emt
+
+# Web installer package (scripts/make-package.py)
+web/package/
+
+# Python bytecode
+__pycache__/
+
+# Internal notes, reports and screenshots: kept locally, not published.
+docs/
+
+# ---------------------------------------------------------------------------
+# Game files. Nothing from Yume Nikki (or derived from it) is committed: the
+# installer builds everything from the player's own copy. Patterns cover both
+# cases, since the game mixes them (.wav and .WAV, .mid and .MID).
+
+# Copies of the game folder, staged or installed
+yumenikki/
+YUME_NIKKI/
+YN_TEST/
+
+# RPG Maker 2000/2003 asset folders, anywhere
+BattleWeapon/
+Monster/
+Battle/
+Battle2/
+BattleCharSet/
+Backdrop/
+CharSet/
+ChipSet/
+FaceSet/
+Frame/
+GameOver/
+Movie/
+Music/
+Panorama/
+Picture/
+Sound/
+System/
+System2/
+Title/
+# Port art (the project's own work) and patch data in assets/
+!/assets/Picture/
+!/assets/Title/
+
+# Game data, saves and runtime
+*.[lL][mM][uU]
+*.[lL][dD][bB]
+*.[lL][mM][tT]
+*.[lL][sS][dD]
+RPG_RT.*
+*.[eE][xX][eE]
+*.[dD][lL][lL]
+[Tt]humbs.db
+
+# Images (the game's own are PNG and XYZ); port art is re-included below
+*.[xX][yY][zZ]
+*.[pP][nN][gG]
+*.[bB][mM][pP]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[gG][iI][fF]
+*.[pP][sS][dD]
+!/assets/Title/1-howtoplay.png
+!/assets/Title/2-dreamworld.png
+!/assets/Title/3-dreamdiary.png
+!/assets/Picture/UMD3.png
+
+# Audio and video, including converted BGM/SE and soundfonts
+*.[wW][aA][vV]
+*.[mM][iI][dD]
+*.[mM][iI][dD][iI]
+*.[mM][pP]3
+*.[oO][gG][gG]
+*.[wW][mM][aA]
+*.[vV][aA][gG]
+*.[sS][fF]2
+*.[sS][fF]3
+*.[aA][vV][iI]
+*.[mM][pP][gG]
+*.[wW][mM][vV]
+
+# EBOOTs and archives (built output, or an installer ZIP with game files)
+*.[pP][bB][pP]
+*.[zZ][iI][pP]
+*.7z
+*.rar
+
