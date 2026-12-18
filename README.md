@@ -2,7 +2,9 @@
 
 Port of the original Yume Nikki data (RPG Maker 2003) to the PlayStation Portable. 
 
-**Not affiliated with KIKIYAMA, Playism, or EasyRPG.** Based on a heavily altered version of <a href="https://easyrpg.org/" rel="noopener">EasyRPG's Player</a>. 
+**Not affiliated with KIKIYAMA, Playism, Steam or EasyRPG.** Based on a heavily altered version of <a href="https://easyrpg.org/" rel="noopener">EasyRPG's Player</a>. 
+
+<a href="https://youtu.be/Eaqn6-OmT3I">Launch Trailer (YouTube)</a>
 
 <img src="./assets/Picture/UMD3.png" width="400">
 
