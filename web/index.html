@@ -31,41 +31,34 @@
 		<nav class="window commands" aria-label="Menu">
 			<ul role="list">
 				<li><button type="button" class="command" data-pane="about"
-					data-help="About this port, and licensing">About</button></li>
+					data-help="About the port and licensing">About</button></li>
 				<li><button type="button" class="command" data-pane="install"
 					data-help="Build a copy from Steam">Install</button></li>
 				<li><button type="button" class="command" data-pane="update"
-					data-help="Update your PSP's copy to latest">Update</button></li>
+					data-help="Update your copy">Update</button></li>
 				<li><button type="button" class="command" data-pane="help"
-					data-help="Questions, troubleshooting and about">Help</button></li>
+					data-help="Frequently asked questions">Help</button></li>
 			</ul>
 		</nav>
 
 		<section class="window pane" id="pane-about" aria-labelledby="h-about" hidden>
 			<h2 id="h-about">About</h2>
-			<p>Yume Nikki: Portable is an unofficial port of Yume Nikki (produced by <a href="https://www3.nns.ne.jp/~tk-mto/" rel="noopener">KIKIYAMA</a>) to the PSP.
-				This port is based on <a href="https://easyrpg.org/" rel="noopener">EasyRPG's Player</a>. It is not
-				affiliated with KIKIYAMA, Playism, or EasyRPG.</p>
+			<p>Yume Nikki: Portable is an unofficial port of Yume Nikki (by <a href="https://www3.nns.ne.jp/~tk-mto/" rel="noopener">KIKIYAMA</a>) to the PSP.<br><br><b>This port is not
+				affiliated with KIKIYAMA, Playism, Steam, or EasyRPG.</b></p>
+
+			<h3>1. Links</h3>
+			<p><a href="https://github.com/breathing-method/yume-nikki-portable" rel="noopener">YN:P Github</a></p>
 			
-			<h3>Donations</h3>
+			<h3>2. Donations</h3>
 			<p><b>No donations</b> will ever be accepted for this port, and it is distributed free of charge.</p>
 
-			<h3>ZIP contents</h3>
-			<ul>
-				<li>The executable (EBOOT.PBP) and modified version of EasyRPG's Player (licensed GPL-3.0)</li>
-				<li>The game's assets bundled from your Steam copy, with music converted to MP3 and sound effects to
-					PSP ADPCM.</li>
-				<li>The port's own assets (control guide, the title and loading screens redrawn for PSP)</li>
-			</ul>
-
-			<h3>Used by this page</h3>
+			<h3>3. Used by this page</h3>
 			<ul class="licenses">
 				<li>FluidSynth 2.4.6 (LGPL-2.1) via js-synthesizer 1.13.0 (BSD-3-Clause), for the MIDI conversion</li>
 				<li>FluidR3_GM soundfont by Frank Wen (MIT), the presets the music uses</li>
 				<li>LAME (LGPL-2.0) via wasm-media-encoders 0.7.0 (MIT), for MP3</li>
 				<li>DotGothic16 font by Fontworks (SIL Open Font License 1.1)</li>
 			</ul>
-			<p>Their licence files are in the <a href="vendor/">vendor/</a> folder.</p>
 		</section>
 
 		<section class="window pane" id="pane-install" aria-labelledby="h-install">
@@ -128,8 +121,7 @@
 			<h2 id="h-update">Update</h2>
 
 			<h3>Warning!</h3>
-			<p>Your saves and options should remain untouched. However...<br> 
-				in the unlikely event something goes wrong, please <u>make a backup before proceeding!</u><br>
+			<p>Your saves and options should remain untouched.<br>However... it's advised to please <u>make a backup before proceeding!</u><br>
 				You have been forewarned.
 			</p>
 
@@ -177,22 +169,19 @@
 			<h2 id="h-help">Help</h2>
 			<dl class="faq">
 				<dt>Does this upload my game anywhere?</dt>
-				<dd>No. Everything happens locally in this browser tab. Nothing is sent to a server.</dd>
+				<dd>No. Everything happens locally in this browser tab. Nothing is sent to any server.</dd>
 				<dt>Why do I need my own copy of the game?</dt>
 				<dd>Only the PSP program and additions are distributed. The game's assets
 					come from your local download, so you need Yume Nikki from Steam.</dd>
 				<dt>Do you support modded versions of the game?</dt>
-				<dd>The PSP port only supports vanilla Yume Nikki. <b>The only version supported is 0.10a.</b>
+				<dd>This port officially only supports vanilla Yume Nikki <b>version 0.10a.</b>
 					If you modded or patched the game, revert first by verifying local files in Steam, or re-downloading.</dd>
-				<dt>The folder picker asks to "upload" files</dt>
-				<dd>This is standard browser's standard wording for reading a folder. Nothing leaves your
-					computer.</dd>
 				<dt>The game says it is missing a file, or music is silent</dt>
 				<dd>Backup your SaveXX.lsd files first, then make the another copy 
 					and replace the entire YUME_NIKKI folder on the memory stick.</dd>
 				<dt>How do I backup a save?</dt>
-				<dd>Saved are located next to the EBOOT.PBP in the game folder,
-					in the format SaveXX.lsd.</dd>
+				<dd>Saves are located next to the EBOOT.PBP in the game folder,
+					in the format <b>SaveXX.lsd.</b></dd>
 			</dl>
 		</section>
 	</div>
