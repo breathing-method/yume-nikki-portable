@@ -87,6 +87,7 @@ Circle returns to the left list, saves choices to
 
 ### Known issues
 
+- Overclocking crashes the game. Support for this will be added in a future alpha.
 - Map transitions may cause short hitches while the next map/chipset is loaded.
 - BGM requires the rendered 22.05 kHz `Music/*.WAV` overlays (~28 MiB).
 - Audio uses `sceAudioSRCChReserve` at 22050 Hz. If the SRC is unavailable the
